@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshCart - SuperMarket For Fresh Grocery</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="icon" href="assets/images/favicon/favicon carrito.ico">
+</head>
+<body>
+
+  <!--Top Bar-->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>Super Value Deals - Save more with coupons</span>
+      <div class="topbar__right">
+        <a href="#"><img src="https://flagcdn.com/w20/gb.png" alt="EN" class="topbar__flag" /> English <i class="bi bi-chevron-down"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!--Header + Navbar-->
+  <div class="header-wrap">
+    <div class="container">
+      <div class="header-box">
+        <div class="header-box__top">
+          <a href="#" class="logo">
+            <img src="assets/images/logo/freshcart-logo.svg" alt="FreshCart" class="logo__img" />
+          </a>
+          <div class="header__search">
+            <input type="text" placeholder="Search for products" class="search__input" />
+            <button class="search__btn"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="header__location">
+            <i class="bi bi-geo-alt"></i>
+            <span>Location</span>
+          </div>
+          <div class="header__right-group">
+            <div class="header__actions">
+              <a href="#" class="header__action-btn" title="Wishlist">
+                <i class="bi bi-heart"></i>
+                <span class="badge">5</span>
+              </a>
+              <a href="#" class="header__action-btn" title="Account">
+                <i class="bi bi-person"></i>
+              </a>
+              <a href="#" class="header__action-btn" title="Cart">
+                <i class="bi bi-cart"></i>
+                <span class="badge">1</span>
+              </a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+              <i class="bi bi-filter-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-box__divider"></div>
+        <div class="header-box__bottom">
+          <div class="navbar__categories">
+            <button class="categories__btn">
+              <i class="bi bi-grid"></i> All Departments
+            </button>
+            <div class="categories__dropdown">
+              <a href="#">Dairy, Bread &amp; Eggs</a>
+              <a href="#">Snacks &amp; Munchies</a>
+              <a href="#">Fruits &amp; Vegetables</a>
+              <a href="#">Cold Drinks &amp; Juices</a>
+              <a href="#">Breakfast &amp; Instant Food</a>
+              <a href="#">Bakery &amp; Biscuits</a>
+              <a href="#">Chicken, Meat &amp; Fish</a>
+            </div>
+          </div>
+          <ul class="navbar__links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">Stores</a></li>
+            <li><a href="#">Mega Menu</a></li>
+            <li><a href="#">Pages</a></li>
+            <li><a href="#">Account</a></li>
+            <li><a href="#">Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--Hero Slider-->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__slider">
+        <!--Slide 1-->
+        <div class="hero__slide hero__slide--beige active-slide">
+          <div class="hero__content">
+            <span class="hero__badge">Opening Sale Discount 50%</span>
+            <h1>SuperMarket For Fresh Grocery</h1>
+            <p class="hero__desc">Introduced a new model for online grocery shopping and convenient home delivery.</p>
+            <a href="#" class="btn btn--dark">Shop Now <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="hero__img-cover">
+            <img src="assets/images/slider/slide-1.jpg" alt="Fresh Vegetables" />
+          </div>
+        </div>
+        <!--Slide 2-->
+        <div class="hero__slide hero__slide--green">
+          <div class="hero__content">
+            <span class="hero__badge">Free Shipping - orders over $100</span>
+            <h1>Free Shipping on<br/> orders over <span class="text-green">$100</span></h1>
+            <p class="hero__desc">Free Shipping to First-Time Customers Only. After promotions and discounts are applied.</p>
+            <a href="#" class="btn btn--dark">Shop Now <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="hero__img-cover">
+            <img src="assets/images/slider/slider-2.jpg" alt="Fresh Grocery" />
+          </div>
+        </div>
+        <!--Dots-->
+        <div class="hero__dots">
+          <button class="hero__dot" onclick="heroSlide(0)"></button>
+          <button class="hero__dot active" onclick="heroSlide(1)"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--Featured Categories-->
+  <section class="section categories">
+    <div class="container">
+      <div class="categories__header">
+        <h2 class="section__title">Featured Categories</h2>
+        <div class="categories__nav">
+          <button id="catPrev"><i class="bi bi-chevron-left"></i></button>
+          <button id="catNext"><i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="categories__wrapper">
+        <div class="categories__grid">
+          <a href="#" class="category-card">
+            <img src="assets/images/category/category-dairy-bread-eggs.jpg" alt="Dairy" />
+            <span>Dairy, Bread &amp; Eggs</span>
+          </a>
+          <a href="#" class="category-card">
+            <img src="assets/images/category/category-snack-munchies.jpg" alt="Snacks" />
+            <span>Snack &amp; Munchies</span>
+          </a>
+          <a href="#" class="category-card">
+            <img src="assets/images/category/category-bakery-biscuits.jpg" alt="Bakery" />
+            <span>Bakery &amp; Biscuits</span>
+          </a>
+          <a href="#" class="category-card">
+            <img src="assets/images/category/category-instant-food.jpg" alt="Instant Food" />
+            <span>Instant Food</span>
+          </a>
+          <a href="#" class="category-card">
+            <img src="assets/images/category/category-tea-coffee-drinks.jpg" alt="Tea Coffee" />
+            <span>Tea, Coffee &amp; Drinks</span>
+          </a>
+          <a href="#" class="category-card">
+            <img src="assets/images/category/category-atta-rice-dal.jpg" alt="Atta Rice" />
+            <span>Atta, Rice &amp; Dal</span>
+          </a>
+          <a href="#" class="category-card">
+            <img src="assets/images/category/category-baby-care.jpg" alt="Baby Care" />
+            <span>Baby Care</span>
+          </a>
+          <a href="#" class="category-card">
+            <img src="assets/images/category/category-chicken-meat-fish.jpg" alt="Meat Fish" />
+            <span>Chicken, Meat &amp; Fish</span>
+          </a>
+          <a href="#" class="category-card">
+            <img src="assets/images/category/category-cleaning-essentials.jpg" alt="Cleaning" />
+            <span>Cleaning Essentials</span>
+          </a>
+          <a href="#" class="category-card">
+            <img src="assets/images/category/category-pet-care.jpg" alt="Pet Care" />
+            <span>Pet Care</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--Promo Banners-->
+  <section class="section promo-banners">
+    <div class="container promo-banners__grid">
+      <div class="promo-card promo-card--green">
+        <div class="promo-card__content">
+          <h3>Fruits &amp; Vegetables</h3>
+          <p>Get Upto <strong class="text-gray">30% Off</strong></p>
+          <a href="#" class="btn btn--dark btn--sm">Shop Now</a>
+        </div>
+        <div class="promo-card__img-wrap">
+          <img src="assets/images/banner/grocery-banner.png" alt="Fruits & Vegetables" class="promo-card__img" />
+        </div>
+      </div>
+      <div class="promo-card promo-card--yellow">
+        <div class="promo-card__content">
+          <h3>Freshly Baked Buns</h3>
+          <p>Get Upto <strong class="text-gary">25% Off</strong></p>
+          <a href="#" class="btn btn--dark btn--sm">Shop Now</a>
+        </div>
+        <div class="promo-card__img-wrap">
+          <img src="assets/images/banner/grocery-banner-2.jpg" alt="Freshly Baked Buns" class="promo-card__img" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--Popular Products-->
+  <section class="section products">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title">Popular Products</h2>
+      </div>
+      <div class="products__grid">
+
+        <div class="product-card">
+          <span class="product-badge product-badge--sale">Sale</span>
+          <a href="#" class="product-card__img-wrap">
+            <img src="assets/images/products/product-img-1.jpg" alt="Haldiram's" />
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__cat">Snack &amp; Munchies</span>
+            <h3 class="product-card__name"><a href="#">Haldiram's Sev Bhujia</a></h3>
+            <div class="product-card__rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span class="rating-text">4.5 (149)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <span class="price--current">$18</span>
+                <span class="price--old">$24</span>
+              </div>
+              <button class="btn btn--add"><i class="bi bi-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge product-badge--discount">14%</span>
+          <a href="#" class="product-card__img-wrap">
+            <img src="assets/images/products/product-img-2.jpg" alt="NutriChoice" />
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__cat">Bakery &amp; Biscuits</span>
+            <h3 class="product-card__name"><a href="#">NutriChoice Digestive</a></h3>
+            <div class="product-card__rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span class="rating-text">4.5 (25)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <span class="price--current">$24</span>
+              </div>
+              <button class="btn btn--add"><i class="bi bi-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <a href="#" class="product-card__img-wrap">
+            <img src="assets/images/products/product-img-3.jpg" alt="Cadbury" />
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__cat">Bakery &amp; Biscuits</span>
+            <h3 class="product-card__name"><a href="#">Cadbury 5 Star Chocolate</a></h3>
+            <div class="product-card__rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <span class="rating-text">5 (469)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <span class="price--current">$32</span>
+                <span class="price--old">$35</span>
+              </div>
+              <button class="btn btn--add"><i class="bi bi-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge product-badge--hot">Hot</span>
+          <a href="#" class="product-card__img-wrap">
+            <img src="assets/images/products/product-img-4.jpg" alt="Onion Potato" />
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__cat">Snack &amp; Munchies</span>
+            <h3 class="product-card__name"><a href="#">Onion Flavour Potato</a></h3>
+            <div class="product-card__rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i>
+              <span class="rating-text">3.5 (456)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <span class="price--current">$3</span>
+                <span class="price--old">$5</span>
+              </div>
+              <button class="btn btn--add"><i class="bi bi-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <a href="#" class="product-card__img-wrap">
+            <img src="assets/images/products/product-img-5.jpg" alt="Popcorn" />
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__cat">Instant Food</span>
+            <h3 class="product-card__name"><a href="#">Salted Instant Popcorn</a></h3>
+            <div class="product-card__rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span class="rating-text">4.5 (39)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <span class="price--current">$13</span>
+                <span class="price--old">$18</span>
+              </div>
+              <button class="btn btn--add"><i class="bi bi-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <span class="product-badge product-badge--sale">Sale</span>
+          <a href="#" class="product-card__img-wrap">
+            <img src="assets/images/products/product-img-6.jpg" alt="Yogurt" />
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__cat">Dairy, Bread &amp; Eggs</span>
+            <h3 class="product-card__name"><a href="#">Blueberry Greek Yogurt</a></h3>
+            <div class="product-card__rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span class="rating-text">4.5 (189)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <span class="price--current">$18</span>
+                <span class="price--old">$24</span>
+              </div>
+              <button class="btn btn--add"><i class="bi bi-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <a href="#" class="product-card__img-wrap">
+            <img src="assets/images/products/product-img-7.jpg" alt="Cheese" />
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__cat">Dairy, Bread &amp; Eggs</span>
+            <h3 class="product-card__name"><a href="#">Britannia Cheese Slices</a></h3>
+            <div class="product-card__rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <span class="rating-text">5 (345)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <span class="price--current">$24</span>
+              </div>
+              <button class="btn btn--add"><i class="bi bi-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <a href="#" class="product-card__img-wrap">
+            <img src="assets/images/products/product-img-8.jpg" alt="Kelloggs" />
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__cat">Instant Food</span>
+            <h3 class="product-card__name"><a href="#">Kellogg's Original Cereals</a></h3>
+            <div class="product-card__rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span class="rating-text">4 (90)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <span class="price--current">$32</span>
+                <span class="price--old">$35</span>
+              </div>
+              <button class="btn btn--add"><i class="bi bi-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <a href="#" class="product-card__img-wrap">
+            <img src="assets/images/products/product-img-9.jpg" alt="Millet" />
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__cat">Snack &amp; Munchies</span>
+            <h3 class="product-card__name"><a href="#">Slurrp Millet Chocolate</a></h3>
+            <div class="product-card__rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span class="rating-text">4.5 (67)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <span class="price--current">$3</span>
+                <span class="price--old">$5</span>
+              </div>
+              <button class="btn btn--add"><i class="bi bi-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <a href="#" class="product-card__img-wrap">
+            <img src="assets/images/products/product-img-10.jpg" alt="Amul Butter" />
+          </a>
+          <div class="product-card__body">
+            <span class="product-card__cat">Dairy, Bread &amp; Eggs</span>
+            <h3 class="product-card__name"><a href="#">Amul Butter - 500 g</a></h3>
+            <div class="product-card__rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i>
+              <span class="rating-text">3.5 (89)</span>
+            </div>
+            <div class="product-card__footer">
+              <div class="product-card__price">
+                <span class="price--current">$13</span>
+                <span class="price--old">$18</span>
+              </div>
+              <button class="btn btn--add"><i class="bi bi-plus"></i> Add</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--Daily Best Sells-->
+  <section class="section daily-sells">
+    <div class="container">
+      <h2 class="section__title">Daily Best Sells</h2>
+      <div class="daily-sells__grid">
+        <div class="daily-sells__promo" style="background-image: url('assets/images/banner/banner-deal.jpg');">
+          <div class="daily-sells__promo-overlay">
+            <h3>100% Organic Coffee Beans.</h3>
+            <p>Get the best deal before close.</p>
+            <a href="#" class="btn btn--primary">Shop Now <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="daily-sells__scroll-wrap">
+          <div class="daily-sells__products">
+
+            <div class="daily-product">
+              <img src="assets/images/products/product-img-11.jpg" alt="Coffee" />
+              <div class="daily-product__info">
+                <span class="product-card__cat">Tea, Coffee &amp; Drinks</span>
+                <h4><a href="#">Roast Ground Coffee</a></h4>
+                <div class="daily-product__price-rating">
+                  <div class="product-card__price">
+                    <span class="price--current">$13</span>
+                    <span class="price--old">$18</span>
+                  </div>
+                  <div class="daily-product__rating">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                    <span>4.5</span>
+                  </div>
+                </div>
+              </div>
+              <div class="daily-product__right">
+                <button class="btn btn--primary btn--add-cart">+ Add to cart</button>
+                <div class="daily-product__countdown">
+                  <div class="countdown-box"><span class="ct-days">929</span><small>Days</small></div>
+                  <div class="countdown-box"><span class="ct-hrs">3</span><small>Hours</small></div>
+                  <div class="countdown-box"><span class="ct-mins">52</span><small>Mins</small></div>
+                  <div class="countdown-box"><span class="ct-secs">42</span><small>Sec</small></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="daily-product">
+              <img src="assets/images/products/product-img-12.jpg" alt="Tomatoes" />
+              <div class="daily-product__info">
+                <span class="product-card__cat">Fruits &amp; Vegetables</span>
+                <h4><a href="#">Crushed Tomatoes</a></h4>
+                <div class="daily-product__price-rating">
+                  <div class="product-card__price">
+                    <span class="price--current">$13</span>
+                    <span class="price--old">$18</span>
+                  </div>
+                  <div class="daily-product__rating">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                    <span>4.5</span>
+                  </div>
+                </div>
+              </div>
+              <div class="daily-product__right">
+                <button class="btn btn--primary btn--add-cart">+ Add to cart</button>
+                <div class="daily-product__countdown">
+                  <div class="countdown-box"><span class="ct-days">989</span><small>Days</small></div>
+                  <div class="countdown-box"><span class="ct-hrs">3</span><small>Hours</small></div>
+                  <div class="countdown-box"><span class="ct-mins">52</span><small>Mins</small></div>
+                  <div class="countdown-box"><span class="ct-secs">42</span><small>Sec</small></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="daily-product">
+              <img src="assets/images/products/product-img-13.jpg" alt="Pineapple" />
+              <div class="daily-product__info">
+                <span class="product-card__cat">Fruits &amp; Vegetables</span>
+                <h4><a href="#">Golden Pineapple</a></h4>
+                <div class="daily-product__price-rating">
+                  <div class="product-card__price">
+                    <span class="price--current">$13</span>
+                    <span class="price--old">$18</span>
+                  </div>
+                  <div class="daily-product__rating">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                    <span>4.5</span>
+                  </div>
+                </div>
+              </div>
+              <div class="daily-product__right">
+                <button class="btn btn--primary btn--add-cart">+ Add to cart</button>
+                <div class="daily-product__countdown">
+                  <div class="countdown-box"><span class="ct-days">961</span><small>Days</small></div>
+                  <div class="countdown-box"><span class="ct-hrs">3</span><small>Hours</small></div>
+                  <div class="countdown-box"><span class="ct-mins">52</span><small>Mins</small></div>
+                  <div class="countdown-box"><span class="ct-secs">42</span><small>Sec</small></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--Features-->
+  <section class="section features">
+    <div class="container features__grid">
+      <div class="feature-card">
+        <div class="feature-card__icon"><img src="assets/images/icons/clock.svg" alt="Fast Delivery" /></div>
+        <div>
+          <h4>10 minute grocery now</h4>
+          <p>Get your order delivered to your doorstep at the earliest from FreshCart pickup stores near you.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon"><img src="assets/images/icons/gift.svg" alt="Best Prices" /></div>
+        <div>
+          <h4>Best Prices &amp; Offers</h4>
+          <p>Cheaper prices than your local supermarket, great cashback offers to top it off.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon"><img src="assets/images/icons/package.svg" alt="Wide Assortment" /></div>
+        <div>
+          <h4>Wide Assortment</h4>
+          <p>Choose from 5000+ products across food, personal care, household, bakery, and other categories.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon"><img src="assets/images/icons/refresh-cw.svg" alt="Easy Returns" /></div>
+        <div>
+          <h4>Easy Returns</h4>
+          <p>Not satisfied with a product? Return it at the doorstep &amp; get a refund within hours. No questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--Footer-->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+
+        <div class="footer__col footer__col--double">
+          <h5>Categories</h5>
+          <div class="footer__col-grid">
+            <ul>
+              <li><a href="#">Vegetables &amp; Fruits</a></li>
+              <li><a href="#">Breakfast &amp; Instant food</a></li>
+              <li><a href="#">Bakery &amp; Biscuits</a></li>
+              <li><a href="#">Atta, rice &amp; dal</a></li>
+              <li><a href="#">Sauces &amp; spreads</a></li>
+              <li><a href="#">Organic &amp; gourmet</a></li>
+              <li><a href="#">Baby care</a></li>
+              <li><a href="#">Cleaning essentials</a></li>
+              <li><a href="#">Personal care</a></li>
+            </ul>
+            <ul>
+              <li><a href="#">Dairy, bread &amp; eggs</a></li>
+              <li><a href="#">Cold drinks &amp; juices</a></li>
+              <li><a href="#">Tea, coffee &amp; drinks</a></li>
+              <li><a href="#">Masala, oil &amp; more</a></li>
+              <li><a href="#">Chicken, meat &amp; fish</a></li>
+              <li><a href="#">Paan corner</a></li>
+              <li><a href="#">Pharma &amp; wellness</a></li>
+              <li><a href="#">Home &amp; office</a></li>
+              <li><a href="#">Pet care</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <h5>Get to know us</h5>
+          <ul>
+            <li><a href="#">Company</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Our Value</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h5>For Consumers</h5>
+          <ul>
+            <li><a href="#">Payments</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Product Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shop Checkout</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h5>Become a Shopper</h5>
+          <ul>
+            <li><a href="#">Shopper Opportunities</a></li>
+            <li><a href="#">Become a Shopper</a></li>
+            <li><a href="#">Earnings</a></li>
+            <li><a href="#">Ideas &amp; Guides</a></li>
+            <li><a href="#">New Retailers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h5>Freshcart programs</h5>
+          <ul>
+            <li><a href="#">Freshcart programs</a></li>
+            <li><a href="#">Gift Cards</a></li>
+            <li><a href="#">Promos &amp; Coupons</a></li>
+            <li><a href="#">Freshcart Ads</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__middle">
+        <div class="footer__payments">
+          <span>Payment Partners</span>
+          <div class="payment-logos">
+            <img src="assets/images/payment/amazonpay.svg" alt="Amazon Pay">
+            <img src="assets/images/payment/american-express.svg" alt="American Express">
+            <img src="assets/images/payment/mastercard.svg" alt="Mastercard">
+            <img src="assets/images/payment/paypal.svg" alt="PayPal">
+            <img src="assets/images/payment/visa.svg" alt="Visa">
+          </div>
+        </div>
+        <div class="footer__apps">
+          <span>Get deliveries with FreshCart</span>
+          <img src="assets/images/appbutton/appstore-btn.svg" alt="App Store">
+          <img src="assets/images/appbutton/googleplay-btn.svg" alt="Google Play">
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2022 - 2026 FreshCart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer__overlay" id="drawerOverlay"></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__header">
+        <a href="#" class="logo">
+          <img src="assets/images/logo/freshcart-logo.svg" alt="FreshCart" class="logo__img" />
+        </a>
+        <button class="mobile-drawer__close" id="drawerClose" aria-label="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="mobile-drawer__search">
+        <input type="text" placeholder="Search for products" class="drawer-search__input" />
+        <button class="drawer-search__btn"><i class="bi bi-search"></i></button>
+      </div>
+      <div class="mobile-drawer__location">
+        <i class="bi bi-geo-alt"></i>
+        <span>Pick Location</span>
+      </div>
+      <div class="mobile-drawer__all-dept">
+        <i class="bi bi-grid"></i> All Departments
+      </div>
+      <nav class="mobile-drawer__nav">
+        <a href="#" class="mobile-drawer__link">Home <i class="bi bi-chevron-down"></i></a>
+        <a href="#" class="mobile-drawer__link">Shop <i class="bi bi-chevron-down"></i></a>
+        <a href="#" class="mobile-drawer__link">Stores <i class="bi bi-chevron-down"></i></a>
+        <a href="#" class="mobile-drawer__link">Mega menu <i class="bi bi-chevron-down"></i></a>
+        <a href="#" class="mobile-drawer__link">Pages <i class="bi bi-chevron-down"></i></a>
+        <a href="#" class="mobile-drawer__link">Account <i class="bi bi-chevron-down"></i></a>
+        <a href="#" class="mobile-drawer__link">Dashboard</a>
+
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    // Mobile drawer
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerOverlay = document.getElementById('drawerOverlay');
+    const drawerClose = document.getElementById('drawerClose');
+
+    function openDrawer() {
+      mobileDrawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      mobileDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openDrawer);
+    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+    if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+    // Hero slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.hero__slide');
+    const dots = document.querySelectorAll('.hero__dot');
+    function heroSlide(n) {
+      slides.forEach(s => s.classList.remove('active-slide'));
+      dots.forEach(d => d.classList.remove('active'));
+      slides[n].classList.add('active-slide');
+      dots[n].classList.add('active');
+      currentSlide = n;
+    }
+    setInterval(() => heroSlide((currentSlide + 1) % slides.length), 5000);
+    heroSlide(0);
+
+    // Categories dropdown toggle
+    const catBtn = document.querySelector('.categories__btn');
+    const catDropdown = document.querySelector('.categories__dropdown');
+    catBtn.addEventListener('click', () => catDropdown.classList.toggle('open'));
+    document.addEventListener('click', (e) => {
+      if (!catBtn.contains(e.target) && !catDropdown.contains(e.target)) {
+        catDropdown.classList.remove('open');
+      }
+    });
+
+    // Add to cart animation
+    document.querySelectorAll('.btn--add, .btn--add-sm').forEach(btn => {
+      btn.addEventListener('click', function() {
+        this.textContent = '✓ Added';
+        this.classList.add('added');
+        setTimeout(() => {
+          this.innerHTML = '<i class="bi bi-plus"></i> Add';
+          this.classList.remove('added');
+        }, 1500);
+      });
+    });
+
+    // Categories carousel
+    const catGrid = document.querySelector('.categories__grid');
+    const catNext = document.getElementById('catNext');
+    const catPrev = document.getElementById('catPrev');
+    const catCards = Array.from(document.querySelectorAll('.category-card'));
+    const catTotal = catCards.length;
+
+    catCards.forEach(card => catGrid.appendChild(card.cloneNode(true)));
+    catCards.forEach(card => catGrid.insertBefore(card.cloneNode(true), catGrid.firstChild));
+
+    let catIndex = catTotal;
+
+    function getCardStep() {
+      const card = catGrid.querySelector('.category-card');
+      const gap = parseFloat(getComputedStyle(catGrid).gap) || 12;
+      return card.offsetWidth + gap;
+    }
+    function goTo(index, animate) {
+      catGrid.style.transition = animate ? 'transform 0.4s ease' : 'none';
+      catGrid.style.transform = `translateX(-${index * getCardStep()}px)`;
+    }
+
+    goTo(catIndex, false);
+    catNext.addEventListener('click', () => { catIndex++; goTo(catIndex, true); });
+    catPrev.addEventListener('click', () => { catIndex--; goTo(catIndex, true); });
+    catGrid.addEventListener('transitionend', () => {
+      if (catIndex >= catTotal * 2) { catIndex = catTotal; goTo(catIndex, false); }
+      if (catIndex < catTotal) { catIndex = catTotal * 2 - 1; goTo(catIndex, false); }
+    });
+  </script>
+</body>
+</html>
